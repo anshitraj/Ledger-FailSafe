@@ -13,8 +13,4 @@ COPY --from=ethereum-app /apps/ethereum.elf /apps/ethereum.elf
 
 EXPOSE 5000
 
-# Deterministic demo seed only. Do not use this for real funds.
-ENV SPECULOS_SEED="glory promote mansion idle axis finger extra february uncover one trip resource lawn turtle enact monster seven myth punch hobby comfort wild raise skin"
-
-ENTRYPOINT []
-CMD ["sh", "-c", "python /speculos/speculos.py /apps/ethereum.elf --model nanosp --display headless --api-port ${PORT:-5000} --seed \"$SPECULOS_SEED\""]
+CMD ["/apps/ethereum.elf", "--model", "nanosp", "--display", "headless", "--api-port", "5000"]
