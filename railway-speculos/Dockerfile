@@ -13,4 +13,4 @@ COPY --from=ethereum-app /apps/ethereum.elf /apps/ethereum.elf
 
 EXPOSE 5000
 
-CMD ["/apps/ethereum.elf", "--model", "nanosp", "--display", "headless", "--api-port", "5000"]
+ENTRYPOINT ["/bin/sh", "-c", "API_PORT=${PORT:-5000}; echo \"Starting Speculos REST API on 0.0.0.0:${API_PORT}\"; exec python /speculos/speculos.py /apps/ethereum.elf --model nanosp --display headless --api-port \"${API_PORT}\""]

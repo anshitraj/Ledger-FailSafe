@@ -15,16 +15,10 @@ The Vercel app talks to it through `SPECULOS_URL`.
    ```
 
 5. Make sure Railway detects the `Dockerfile` builder.
-6. Add one service variable:
-
-   ```text
-   PORT=5000
-   ```
-
-7. Deploy the service.
-8. Go to `Settings` -> `Networking` -> `Public Networking`.
-9. Click `Generate Domain`.
-10. Copy the generated `https://...up.railway.app` URL.
+6. Deploy the service. Railway injects `PORT`; the startup script binds Speculos to that value.
+7. Go to `Settings` -> `Networking` -> `Public Networking`.
+8. Click `Generate Domain`.
+9. Copy the generated `https://...up.railway.app` URL.
 
 ## Verify
 
